@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CareerForge — CV & Portfolio Generator</title>
+    <meta name="description" content="Build stunning, ATS-optimized resumes and technical portfolios. AI-powered suggestions, multiple export formats, and beautiful templates.">
+    <meta name="keywords" content="CV generator, resume builder, portfolio generator, AI resume, PDF resume, career tools, CareerForge">
+    <meta name="author" content="CareerForge Contributors">
+    <meta name="robots" content="index, follow">
+
+    <meta property="og:title" content="CareerForge — CV & Portfolio Generator">
+    <meta property="og:description" content="Build stunning, ATS-optimized resumes and technical portfolios with AI-powered suggestions.">
+    <meta property="og:type" content="website">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js" defer></script>
+
+    <link rel="stylesheet" href="css/styles.css">
+
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%230a0e17'/><path d='M8 8h16v16H8z' fill='none' stroke='%2314b8a6' stroke-width='1.5'/><path d='M11 12h10M11 16h7M11 20h9' stroke='%2314b8a6' stroke-width='1.5' stroke-linecap='round'/></svg>">
+
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "CareerForge",
+        "description": "Build stunning, ATS-optimized resumes and technical portfolios with AI-powered suggestions.",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Any",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "license": "https://opensource.org/licenses/MIT"
+    }
+    </script>
+</head>
+<body>
+    <header class="app-header" id="app-header">
+        <div class="header-inner">
+            <a href="#" class="logo" id="logo-link">
+                <span class="logo-mark">
+                    <svg width="28" height="28" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect width="32" height="32" rx="8" fill="url(#cfGrad)"/>
+                        <path d="M8 8h16v16H8z" fill="none" stroke="white" stroke-width="1.5"/>
+                        <path d="M11 12h10M11 16h7M11 20h9" stroke="white" stroke-width="1.5" stroke-linecap="round"/>
+                        <defs><linearGradient id="cfGrad" x1="0" y1="0" x2="32" y2="32"><stop stop-color="#0d9488"/><stop offset="1" stop-color="#14b8a6"/></linearGradient></defs>
+                    </svg>
+                </span>
+                <span class="logo-text">Career<span class="logo-accent">Forge</span></span>
+            </a>
+            <nav class="main-nav" id="main-nav">
+                <a href="#builder" class="nav-link active" data-view="builder">Builder</a>
+                <a href="#templates" class="nav-link" data-view="templates">Templates</a>
+                <a href="#ai-review" class="nav-link" data-view="ai-review">AI Review</a>
+            </nav>
+            <div class="header-actions">
+                <button class="btn btn-sm btn-outline" id="import-json-btn" title="Import JSON">Import</button>
+                <button class="btn btn-sm btn-primary" id="export-menu-btn" title="Export CV">Export</button>
+                <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle menu">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="app-main" id="app-main">
+
+        <!-- Builder View -->
+        <section class="view view-builder active" id="view-builder">
+            <div class="builder-layout">
+                <aside class="builder-sidebar" id="builder-sidebar">
+                    <div class="sidebar-nav">
+                        <button class="sidebar-tab active" data-section="personal">Personal</button>
+                        <button class="sidebar-tab" data-section="experience">Experience</button>
+                        <button class="sidebar-tab" data-section="education">Education</button>
+                        <button class="sidebar-tab" data-section="skills">Skills</button>
+                        <button class="sidebar-tab" data-section="projects">Projects</button>
+                        <button class="sidebar-tab" data-section="languages">Languages</button>
+                        <button class="sidebar-tab" data-section="certifications">Certifications</button>
+                    </div>
+
+                    <div class="sidebar-forms" id="sidebar-forms">
+                        <!-- Personal Info -->
+                        <div class="form-section active" id="section-personal">
+                            <h3 class="form-section-title">Personal Information</h3>
+                            <div class="form-grid">
+                                <div class="form-group full-width">
+                                    <label class="form-label">Full Name <span class="required">*</span></label>
+                                    <input type="text" class="form-input" id="cv-fullname" placeholder="John Smith" data-field="personal.fullName">
+                                </div>
+                                <div class="form-group full-width">
+                                    <label class="form-label">Professional Title</label>
+                                    <input type="text" class="form-input" id="cv-title" placeholder="Senior Software Engineer" data-field="personal.title">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Email</label>
+                                    <input type="email" class="form-input" id="cv-email" placeholder="john@example.com" data-field="personal.email">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Phone</label>
+                                    <input type="tel" class="form-input" id="cv-phone" placeholder="+1 555 000 0000" data-field="personal.phone">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Location</label>
+                                    <input type="text" class="form-input" id="cv-location" placeholder="San Francisco, CA" data-field="personal.location">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Website / Portfolio</label>
+                                    <input type="url" class="form-input" id="cv-website" placeholder="https://..." data-field="personal.website">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">LinkedIn</label>
+                                    <input type="text" class="form-input" id="cv-linkedin" placeholder="linkedin.com/in/..." data-field="personal.linkedin">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">GitHub</label>
+                                    <input type="text" class="form-input" id="cv-github" placeholder="github.com/..." data-field="personal.github">
+                                </div>
+                                <div class="form-group full-width">
+                                    <label class="form-label">Professional Summary</label>
+                                    <textarea class="form-textarea" id="cv-summary" rows="4" placeholder="Brief summary of your professional background, key skills, and career goals..." data-field="personal.summary"></textarea>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Experience -->
+                        <div class="form-section" id="section-experience">
+                            <div class="section-header">
+                                <h3 class="form-section-title">Work Experience</h3>
+                                <button class="btn btn-sm btn-outline add-entry-btn" data-target="experience">+ Add Position</button>
+                            </div>
+                            <div class="entries-list" id="experience-entries"></div>
+                        </div>
+
+                        <!-- Education -->
+                        <div class="form-section" id="section-education">
+                            <div class="section-header">
+                                <h3 class="form-section-title">Education</h3>
+                                <button class="btn btn-sm btn-outline add-entry-btn" data-target="education">+ Add Education</button>
+                            </div>
+                            <div class="entries-list" id="education-entries"></div>
+                        </div>
+
+                        <!-- Skills -->
+                        <div class="form-section" id="section-skills">
+                            <h3 class="form-section-title">Skills</h3>
+                            <div class="skills-input-area">
+                                <div class="form-group full-width">
+                                    <label class="form-label">Technical Skills</label>
+                                    <input type="text" class="form-input" id="cv-tech-skills" placeholder="Type a skill and press Enter" data-field="skills.technical">
+                                    <div class="tags-container" id="tech-skills-tags"></div>
+                                </div>
+                                <div class="form-group full-width">
+                                    <label class="form-label">Soft Skills</label>
+                                    <input type="text" class="form-input" id="cv-soft-skills" placeholder="Type a skill and press Enter" data-field="skills.soft">
+                                    <div class="tags-container" id="soft-skills-tags"></div>
+                                </div>
+                                <div class="form-group full-width">
+                                    <label class="form-label">Tools & Technologies</label>
+                                    <input type="text" class="form-input" id="cv-tools" placeholder="Type a tool and press Enter" data-field="skills.tools">
+                                    <div class="tags-container" id="tools-tags"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Projects -->
+                        <div class="form-section" id="section-projects">
+                            <div class="section-header">
+                                <h3 class="form-section-title">Projects</h3>
+                                <button class="btn btn-sm btn-outline add-entry-btn" data-target="projects">+ Add Project</button>
+                            </div>
+                            <div class="entries-list" id="projects-entries"></div>
+                        </div>
+
+                        <!-- Languages -->
+                        <div class="form-section" id="section-languages">
+                            <div class="section-header">
+                                <h3 class="form-section-title">Languages</h3>
+                                <button class="btn btn-sm btn-outline add-entry-btn" data-target="languages">+ Add Language</button>
+                            </div>
+                            <div class="entries-list" id="languages-entries"></div>
+                        </div>
+
+                        <!-- Certifications -->
+                        <div class="form-section" id="section-certifications">
+                            <div class="section-header">
+                                <h3 class="form-section-title">Certifications</h3>
+                                <button class="btn btn-sm btn-outline add-entry-btn" data-target="certifications">+ Add Certification</button>
+                            </div>
+                            <div class="entries-list" id="certifications-entries"></div>
+                        </div>
+                    </div>
+                </aside>
+
+                <div class="builder-preview" id="builder-preview">
+                    <div class="preview-toolbar">
+                        <div class="template-selector" id="template-selector">
+                            <button class="template-chip active" data-template="minimal">Minimal</button>
+                            <button class="template-chip" data-template="executive">Executive</button>
+                            <button class="template-chip" data-template="creative">Creative</button>
+                        </div>
+                        <div class="preview-controls">
+                            <button class="btn btn-sm btn-ghost" id="zoom-out-btn" title="Zoom out">-</button>
+                            <span class="zoom-level" id="zoom-level">100%</span>
+                            <button class="btn btn-sm btn-ghost" id="zoom-in-btn" title="Zoom in">+</button>
+                        </div>
+                    </div>
+                    <div class="preview-canvas-wrapper" id="preview-canvas-wrapper">
+                        <div class="preview-canvas" id="preview-canvas">
+                            <div class="cv-page" id="cv-page">
+                                <div class="cv-placeholder">
+                                    <div class="cv-placeholder-icon">
+                                        <svg width="48" height="48" viewBox="0 0 48 48" fill="none"><rect x="8" y="6" width="32" height="36" rx="4" stroke="currentColor" stroke-width="2"/><path d="M16 18h16M16 24h10M16 30h13" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                                    </div>
+                                    <p>Start filling in your details to see a live preview</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Templates View -->
+        <section class="view view-templates" id="view-templates">
+            <div class="templates-showcase">
+                <h2 class="section-title">Choose a Template</h2>
+                <p class="section-subtitle">Select a design that matches your professional identity</p>
+                <div class="templates-grid" id="templates-grid"></div>
+            </div>
+        </section>
+
+        <!-- AI Review View -->
+        <section class="view view-ai-review" id="view-ai-review">
+            <div class="ai-layout">
+                <div class="ai-panel">
+                    <div class="ai-header">
+                        <div class="ai-title-row">
+                            <h2 class="section-title">AI Resume Review</h2>
+                            <span class="ai-badge">Powered by LLM</span>
+                        </div>
+                        <p class="section-subtitle">Get intelligent suggestions to improve your resume bullet points with quantified achievements and stronger action verbs.</p>
+                    </div>
+
+                    <div class="ai-config" id="ai-config">
+                        <div class="form-group">
+                            <label class="form-label">API Provider</label>
+                            <select class="form-select" id="ai-provider">
+                                <option value="openai">OpenAI (GPT)</option>
+                                <option value="gemini">Google Gemini</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">API Key <span class="key-hint">(stored locally in your browser)</span></label>
+                            <div class="api-key-input-wrapper">
+                                <input type="password" class="form-input" id="ai-api-key" placeholder="sk-... or AIza...">
+                                <button class="btn btn-sm btn-ghost toggle-key-btn" id="toggle-key-btn" title="Show/hide key">Show</button>
+                            </div>
+                        </div>
+                        <button class="btn btn-primary" id="save-api-key-btn">Save Key & Connect</button>
+                        <p class="ai-disclaimer">Your API key is stored only in your browser's localStorage and is never sent to our servers.</p>
+                    </div>
+
+                    <div class="ai-review-area" id="ai-review-area" style="display:none;">
+                        <div class="ai-bullets-list" id="ai-bullets-list"></div>
+                    </div>
+                </div>
+
+                <div class="ai-quality-panel" id="ai-quality-panel">
+                    <h3 class="panel-title">Text Quality Report</h3>
+                    <div class="quality-score-ring" id="quality-score-ring">
+                        <svg viewBox="0 0 120 120" width="120" height="120">
+                            <circle cx="60" cy="60" r="52" fill="none" stroke="var(--bg-tertiary)" stroke-width="8"/>
+                            <circle cx="60" cy="60" r="52" fill="none" stroke="var(--accent-primary)" stroke-width="8" stroke-dasharray="327" stroke-dashoffset="327" stroke-linecap="round" transform="rotate(-90 60 60)" id="score-circle"/>
+                        </svg>
+                        <span class="score-text" id="score-text">--</span>
+                    </div>
+                    <div class="quality-checks" id="quality-checks"></div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Export Modal -->
+    <div class="modal-overlay" id="export-modal" style="display:none;">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h3>Export Your CV</h3>
+                <button class="modal-close-btn" id="close-export-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <button class="export-option" id="export-pdf-btn">
+                    <span class="export-icon">PDF</span>
+                    <span class="export-label">Download as PDF</span>
+                    <span class="export-desc">High-quality, print-ready document</span>
+                </button>
+                <button class="export-option" id="export-md-btn">
+                    <span class="export-icon">MD</span>
+                    <span class="export-label">Download as Markdown</span>
+                    <span class="export-desc">Plain text for version control</span>
+                </button>
+                <button class="export-option" id="export-json-btn">
+                    <span class="export-icon">{ }</span>
+                    <span class="export-label">Download as JSON</span>
+                    <span class="export-desc">Import later or share your data</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast container -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <!-- Scripts -->
+    <script src="js/store.js"></script>
+    <script src="js/templates.js"></script>
+    <script src="js/renderer.js"></script>
+    <script src="js/ai-reviewer.js"></script>
+    <script src="js/export.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
